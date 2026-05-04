@@ -1,0 +1,28 @@
+[project]
+name = "reddit-rules-fetch"
+version = "0.1.0"
+description = "Fetch and normalize subreddit rules, classify with Groq, and store in SQLite with provenance."
+requires-python = ">=3.9"
+dependencies = [
+  "httpx>=0.27",
+  "Markdown>=3.5",
+  "beautifulsoup4>=4.12",
+  "tiktoken>=0.7",
+  "openai>=1.40",
+  "python-dotenv>=1.0",
+]
+
+[project.scripts]
+reddit-fetch-rules = "reddit_rules_fetch.cli:main"
+reddit-normalize-rules = "reddit_rules_fetch.normalize_cli:main"
+reddit-classify-subreddit = "reddit_rules_fetch.classify_cli:main"
+reddit-rules-refresh = "reddit_rules_fetch.refresh_cli:main"
+reddit-rules-override = "reddit_rules_fetch.override_cli:main"
+reddit-smoke-groq = "reddit_rules_fetch.smoke_groq_cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["reddit_rules_fetch"]
